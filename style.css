@@ -295,7 +295,7 @@ button { cursor: pointer; }
 .demos-content { margin-top: clamp(22px, 4vh, 35px); }
 .track {
   display: grid;
-  grid-template-columns: 29px minmax(0, 1fr) auto;
+  grid-template-columns: max-content minmax(0, 1fr) auto;
   align-items: baseline;
   gap: 9px 10px;
   padding-block: 17px 21px;
@@ -413,7 +413,7 @@ body:has(.site-overlay[open]) { overflow: hidden; }
   }
   .admission-stub { padding-inline: 8%; }
   .ticket-location { letter-spacing: .12em; }
-  .track { grid-template-columns: 24px minmax(0, 1fr) auto; }
+  .track { grid-template-columns: max-content minmax(0, 1fr) auto; }
   .track-audio-row { grid-column: 1 / -1; }
   .site-overlay, #members-overlay, #demos-overlay { width: calc(100% - 24px); }
   .member-poster { grid-template-columns: minmax(0, 1fr); gap: 16px; width: min(100%, 420px); }

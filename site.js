@@ -65,7 +65,7 @@ tracks.forEach((track, index) => {
   article.className = 'track';
   const number = document.createElement('span');
   number.className = 'track-number';
-  number.textContent = String(index + 1).padStart(2, '0');
+  number.textContent = 'Track #' + (index + 1);
   number.setAttribute('aria-hidden', 'true');
   const copy = document.createElement('div');
   const title = document.createElement('h3');
