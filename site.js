@@ -60,13 +60,9 @@ downloadForm.addEventListener('submit', async event => {
   } finally { submit.disabled = false; }
 });
 
-tracks.forEach((track, index) => {
+tracks.forEach(track => {
   const article = document.createElement('article');
   article.className = 'track';
-  const number = document.createElement('span');
-  number.className = 'track-number';
-  number.textContent = 'Track #' + (index + 1);
-  number.setAttribute('aria-hidden', 'true');
   const copy = document.createElement('div');
   const title = document.createElement('h3');
   title.textContent = track.title;
@@ -77,7 +73,7 @@ tracks.forEach((track, index) => {
   const status = document.createElement('span');
   status.className = 'track-status';
   status.textContent = track.src ? formatDuration(track.duration) : 'Coming soon';
-  article.append(number, copy, status);
+  article.append(copy, status);
   if (track.src) {
     const audio = document.createElement('audio');
     audio.controls = true;

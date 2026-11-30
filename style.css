@@ -295,18 +295,18 @@ button { cursor: pointer; }
 .demos-content { margin-top: clamp(22px, 4vh, 35px); }
 .track {
   display: grid;
-  grid-template-columns: max-content minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: baseline;
   gap: 9px 10px;
   padding-block: 17px 21px;
   border-top: 1px solid var(--dark-rule);
 }
 .track:last-child { border-bottom: 1px solid var(--dark-rule); }
-.track-number, .track-status { color: #514b41; font: 500 12px/1.4 var(--mono); }
+.track-status { color: #514b41; font: 500 12px/1.4 var(--mono); }
 .track h3 { margin: 0; font-size: clamp(19px, 2vw, 26px); font-weight: 700; line-height: 1.15; letter-spacing: -.035em; }
 .track p { margin: 5px 0 0; color: #514b41; }
 .track-audio-row {
-  grid-column: 2 / -1; display: flex; align-items: center; gap: 8px; min-width: 0;
+  grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; min-width: 0;
 }
 .track-audio-row audio {
   display: block; flex: 1 1 auto; width: 0; min-width: 0; height: 42px; color-scheme: light;
@@ -413,7 +413,7 @@ body:has(.site-overlay[open]) { overflow: hidden; }
   }
   .admission-stub { padding-inline: 8%; }
   .ticket-location { letter-spacing: .12em; }
-  .track { grid-template-columns: max-content minmax(0, 1fr) auto; }
+  .track { grid-template-columns: minmax(0, 1fr) auto; }
   .track-audio-row { grid-column: 1 / -1; }
   .site-overlay, #members-overlay, #demos-overlay { width: calc(100% - 24px); }
   .member-poster { grid-template-columns: minmax(0, 1fr); gap: 16px; width: min(100%, 420px); }
