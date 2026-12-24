@@ -57,7 +57,7 @@ downloadForm.addEventListener('submit', async event => {
     }
     demoKey = await makeDemoKey(passwordInput.value);
     downloadsUnlocked = true;
-    lockedControls.forEach(control => { control.textContent = 'Play'; control.parentElement.querySelector('.track-status').textContent = 'Unlocked'; });
+    lockedControls.forEach(showPlay => showPlay());
     passwordInput.removeAttribute('aria-invalid');
     passwordInput.value = '';
     const download = requestedDownload;
@@ -87,14 +87,36 @@ function renderTrack(track) {
   article.append(copy, status);
 
   if (track.encrypted) {
-    status.textContent = 'Password required';
+    const seconds = { 'Track 4':252, 'Track 5':237, 'Track 6':233, 'Track 7':266, 'Track 8':241, 'Track 9':125 };
+    status.textContent = formatDuration(seconds[track.title]);
     const control = document.createElement('button');
     control.type = 'button';
-    control.className = 'menu-ticket';
-    control.textContent = 'Unlock to play';
+    control.className = 'track-download';
+    control.title = 'Unlock ' + track.title;
+    const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    icon.setAttribute('viewBox','0 0 24 24');
+    icon.setAttribute('width','19');
+    icon.setAttribute('height','19');
+    icon.setAttribute('aria-hidden','true');
+    icon.innerHTML = '<g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></g>';
+    control.append(icon);
     control.setAttribute('aria-label', 'Play ' + track.title);
-    lockedControls.push(control);
-    article.append(control);
+    lockedControls.push(() => {
+      icon.innerHTML = '<path fill="currentColor" d="M7 4v16l13-8z"/>';
+      control.title = 'Play ' + track.title;
+    });
+    const row = document.createElement('div');
+    row.className = 'track-audio-row';
+    const preview = document.createElement('audio');
+    preview.controls = true;
+    preview.tabIndex = -1;
+    preview.setAttribute('aria-hidden','true');
+    preview.setAttribute('controlsList','nodownload noplaybackrate');
+    preview.style.pointerEvents = 'none';
+    row.style.cursor = 'pointer';
+    row.append(preview, control);
+    row.addEventListener('click', event => { if (!control.contains(event.target)) control.click(); });
+    article.append(row);
     control.addEventListener('click', async () => {
       if (!demoKey) {
         requestedDownload = null;
@@ -137,7 +159,7 @@ function renderTrack(track) {
     audio.addEventListener('pause', updateStopButton);
     audio.addEventListener('ended', () => {
       const next = article.nextElementSibling?.querySelector('audio');
-      if (next) { next.currentTime = 0; next.play().catch(() => { updateStopButton(); }); }
+      if (next?.src) { next.currentTime = 0; next.play().catch(() => { updateStopButton(); }); }
       updateStopButton();
     });
     audio.addEventListener('play', () => {
