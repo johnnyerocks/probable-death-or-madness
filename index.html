@@ -1,59 +1,63 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Probable Death or Madness — Helsinki, Finland</title><link rel="icon" href="spark.svg">
   <meta name="theme-color" content="#0b0b0b">
   <meta name="description" content="Probable Death or Madness. Listen to the demos.">
   <meta property="og:title" content="Probable Death or Madness">
   <meta property="og:description" content="Listen to the Probable Death or Madness demos.">
-  <meta property="og:image" content="https://johnnyerocks.com/pdom-grey-raised-edge.png">
-  <title>Probable Death or Madness</title>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=track-titles-301126">
-  <script src="demos-dec24.js" defer></script>
-  <script src="player-dec24.js" defer></script>
-</head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-  <main id="main" class="landing">
-    <section class="hero" id="top" aria-labelledby="band-name">
-      <div class="ticket-scene">
-        <div class="ticket-wrap">
-          <div class="gig-ticket">
-            <div class="admission-stub" aria-hidden="true">
-              <span class="admission-label">General admission</span>
-              <span class="admission-mark">PDOM</span>
-            </div>
-            <div class="ticket-print">
-              <h1 id="band-name">
-                <img src="pdom-grey-raised-edge.png" alt="Probable Death or Madness" width="1536" height="1024" fetchpriority="high">
-              </h1>
-              <div class="ticket-details">
-                <p class="ticket-location">Helsinki, Finland</p>
-                <span class="ticket-instruction" aria-hidden="true">
-                  <span class="ticket-instruction-open">Open ticket</span>
-                  <span class="ticket-instruction-close">Close tickets</span>
-                </span>
-              </div>
-            </div>
-            <div class="ticket-end" aria-hidden="true"></div>
-          </div>
-          <button class="ticket-trigger" type="button" aria-label="Ticket menu" aria-controls="ticket-menu" aria-expanded="false"></button>
-        </div>
-        <div class="ticket-tray" inert>
-          <nav class="ticket-menu" id="ticket-menu" aria-label="Explore the band">
-            <button class="menu-ticket" type="button" data-overlay="demos" aria-haspopup="dialog" aria-controls="demos-overlay"><span>Demos</span></button>
-            <button class="menu-ticket" type="button" data-overlay="about" aria-haspopup="dialog" aria-controls="about-overlay"><span>About</span></button>
-            <button class="menu-ticket" type="button" data-overlay="members" aria-haspopup="dialog" aria-controls="members-overlay"><span>Members</span></button>
-            <button class="menu-ticket" type="button" data-overlay="contact" aria-haspopup="dialog" aria-controls="contact-overlay"><span>Contact</span></button>
-          </nav>
-        </div>
-      </div>
-    </section>
-  </main>
+  <meta property="og:image" content="https://johnnyerocks.com/bomb.png">
+<link rel="stylesheet" href="print.css"><script defer src="print.js"></script>
+<style>
+@font-face{font-family:Barlow;src:url(bold.ttf)}*{box-sizing:border-box}body{margin:0;background:#000;color:#fff6e8;--gold:#ffbf00;font:18px Arial,sans-serif}
+main{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:clamp(22px,5vh,60px) 0}
+nav,.location{display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,54px)}
+nav img{width:14px}button,h2,.location{font:normal 1.22rem Barlow,sans-serif;text-transform:uppercase;letter-spacing:.11em}
+button{color:inherit;background:none;border:0;padding:10px 0;cursor:pointer}button:hover,a{color:var(--gold)}button:focus-visible,a:focus-visible{outline:2px solid white;outline-offset:3px}
+h1{mix-blend-mode:screen;margin:0;width:min(87vw,94vh,1040px)}h1 img{width:100%;display:block}
+.location{font-size:1.04rem;letter-spacing:.29em;gap:18px;margin:0 0 22px}
+.location:before,.location:after{content:'';width:clamp(30px,5vw,90px);height:2px;background:var(--gold)}
+.cta{display:flex;align-items:center;gap:16px;background:var(--gold);color:black;padding:15px 34px;transform:rotate(-2deg);font-size:1.35rem;mask:radial-gradient(circle at 0 50%,transparent 6px,black 7px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 6px,black 7px) right/51% 100% no-repeat}
+.cta:before{content:'';border:8px solid transparent;border-left:13px solid;border-right:0}.cta:hover,.cta:focus-visible{background:#fff6e8;color:black;transform:none}
+dialog{background:#11100e;color:inherit;width:min(92vw,510px);border:1px solid #494438;border-top:6px solid var(--gold);padding:28px;max-height:86svh}
+dialog::backdrop{background:#000d}h2{font-size:2.6rem;letter-spacing:.02em;color:var(--gold);margin:0 0 22px}dialog p{line-height:1.5}dialog img{width:100%;max-height:44vh;object-fit:contain}.overlay-close{position:absolute;top:10px;right:15px;width:44px;font:32px Arial}label{display:block;font:1.4rem Barlow;text-transform:uppercase;margin:15px 0 6px}audio{width:100%;height:44px}dialog a{overflow-wrap:anywhere}
+@media(max-width:600px){nav{gap:3vw}nav img{width:9px}nav button{font-size:1rem;letter-spacing:.06em}h1{width:95vw}.location{font-size:.92rem}main{justify-content:center;gap:7vh}nav{position:absolute;top:5vh}.cta{font-size:1.14rem}}
 
-  <dialog class="site-overlay" id="about-overlay" aria-labelledby="about-title">
+#demos{padding:18px 24px;max-height:92svh}
+#demos h2{margin-bottom:6px}
+#tracks label,.locked{display:flex;align-items:center;gap:14px;font:1.24rem Barlow;text-transform:uppercase;letter-spacing:.04em}
+#tracks label{margin:8px 0 4px}
+#tracks time{margin-left:auto;font:1rem Barlow;letter-spacing:.04em}
+#tracks audio{display:block;height:38px}
+.locked{border-top:1px solid #39362e;min-height:44px}
+audio+.locked{margin-top:16px}
+.locked span{display:flex;align-items:center;gap:7px;color:var(--gold);font-size:.9rem;letter-spacing:.08em}
+#demos p{font-size:1rem;margin:14px 0 2px}
+</style>
+<main id="main"><div hidden class="ticket-scene"><button class="ticket-trigger"></button><div class="ticket-tray"></div></div><nav aria-label="Band"><button data-overlay="demos">Demos</button><img src="spark.svg" alt=""><button data-overlay="about">About</button><img src="spark.svg" alt=""><button data-overlay="members">Members</button><img src="spark.svg" alt=""><button data-overlay="contact">Contact</button></nav>
+<h1><img src="bomb.png" alt="Probable Death or Madness"></h1>
+<p class="location">Helsinki, Finland</p><button class="cta" data-overlay="demos">Play demos</button></main>
+<style>.track {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 9px 10px;
+  padding-block: 17px 21px;
+  border-top: 1px solid var(--dark-rule);
+}
+.track:last-child { border-bottom: 1px solid var(--dark-rule); }
+.track-status { color: #514b41; font: 500 12px/1.4 var(--mono); }
+.track h3 { margin: 0; font-size: clamp(19px, 2vw, 26px); font-weight: 700; line-height: 1.15; letter-spacing: -.035em; }
+.track p { margin: 5px 0 0; color: #514b41; }
+.track-audio-row {
+  grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; min-width: 0;
+}
+.track-audio-row audio {
+  display: block; flex: 1 1 auto; width: 0; min-width: 0; height: 42px; color-scheme: light;
+}
+.track-download {
+  display: inline-grid; place-items: center; flex: 0 0 44px; height: 44px; padding: 0;
+  color: var(--ink); border: 1px solid #7d7465; background: transparent;
+}
+.track-download:hover { border-color: var(--ink); background: var(--ink); color: var(--paper); }body{--dark-rule:#585043;--ink:#ffbf00;--paper:black;--mono:monospace}.track-status{color:ivory;font-size:14px}.overlay-close{font:18px Barlow;width:auto}.track-download{width:44px}.download-unlock input{display:block;width:100%;padding:10px;font-size:16px}.download-unlock button{margin-right:12px;color:var(--gold)}#stop-audio{position:fixed;bottom:15px;right:15px;background:#ffbf00;color:black;padding:10px}dialog img{height:auto}#demos-overlay{width:min(94vw,560px)}.track-download svg{width:22px;height:22px}.download-unlock{border:1px solid #554b34;padding:12px}</style>
+<script src="demos-dec24.js" defer></script><script src="player-dec24.js" defer></script><dialog class="site-overlay" id="about-overlay" aria-labelledby="about-title">
     <button class="overlay-close" aria-label="Close about">Close ×</button>
     <div class="overlay-content">
       <h2 id="about-title">About</h2>

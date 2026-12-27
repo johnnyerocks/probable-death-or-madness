@@ -1,0 +1,21 @@
+html body{background:#090806}
+body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none}
+body::before{background:radial-gradient(#d6963e66 1px,transparent 1.6px) 0 0/5px 5px;mask-image:radial-gradient(ellipse at center,transparent 58%,#0009)}
+body::after{background:var(--wear,none);background-size:100% 100%;z-index:2}
+main nav{transform:rotate(-1deg)}
+main nav button{font-size:clamp(1rem,1.6vw,1.45rem);text-shadow:1px 1px #7f421d}
+main .cta{clip-path:polygon(0 3%,9% 1%,11% 3%,40% 0,42% 2%,72% 1%,73% 4%,100% 0,99% 96%,88% 100%,87% 97%,44% 100%,40% 97%,9% 100%,1% 97%);box-shadow:inset 0 0 0 5px var(--gold),inset 0 0 0 6px #241706}
+main .location:before,main .location:after{height:5px;clip-path:polygon(0 30%,65% 0,100% 45%,72% 52%,98% 75%,16% 95%,23% 64%)}
+html dialog{background:var(--wear,none) center/cover,#17140f;border:1px solid #6a5940;border-top:6px solid var(--gold)}
+dialog h2{transform:rotate(-2deg);transform-origin:left;font-style:italic;letter-spacing:.04em}
+dialog .locked{border-top:1px dashed #645438}
+dialog audio{color-scheme:dark;accent-color:var(--gold)}
+@media(max-width:600px){main nav button{font-size:.98rem}}
+[hidden]{display:none!important}
+.member-poster{margin:0}
+.track-download{color:var(--gold);cursor:pointer}
+.track h3{font:1.35rem Barlow;text-transform:uppercase}
+.track-status{font-family:Barlow}
+#demos-overlay{padding:18px 22px}
+.track{padding-block:10px}
+.track-audio-row audio{color-scheme:dark}
