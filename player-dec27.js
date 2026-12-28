@@ -1,9 +1,51 @@
 'use strict';
 const stopAudio = document.getElementById('stop-audio');
 const players = [];
+// Keep the audio element the listener started, including on browsers that
+// grant playback permission per element. Download links stay with their rows.
+let activePlayer = null;
+let pendingLoad = null;
+const loadTrack = new WeakMap();
+function cancelLoad() {
+  pendingLoad?.abort();
+  pendingLoad = null;
+}
+function startTrack(target, previous) {
+  if (previous && previous !== target) {
+    const row = target.parentElement;
+    const oldSource = previous.src;
+    const oldLabel = previous.getAttribute('aria-label');
+    const newSource = target.src;
+    const newLabel = target.getAttribute('aria-label');
+    previous.replaceWith(target);
+    row.prepend(previous);
+    target.setAttribute('aria-label', oldLabel);
+    target.src = oldSource;
+    previous.setAttribute('aria-label', newLabel);
+    previous.src = newSource;
+    target = previous;
+  }
+  activePlayer = target;
+  target.play().catch(error => {
+    if (error.name === 'NotAllowedError' && activePlayer === target) {
+      target.closest('.track').querySelector('.track-status').textContent = 'Press play to continue';
+    }
+    updateStopButton();
+  });
+}
+function advance(audio) {
+  if (activePlayer !== audio || !audio.ended || pendingLoad) return;
+  const next = audio.closest('.track').nextElementSibling;
+  const ready = next?.querySelector('audio[src]');
+  if (ready) startTrack(ready, audio);
+  else if (demoKey && loadTrack.has(next)) loadTrack.get(next)(audio);
+  else activePlayer = null;
+  updateStopButton();
+}
+
 const formatDuration = seconds => Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0');
-function updateStopButton() { stopAudio.hidden = !players.some(audio => !audio.paused && !audio.ended); }
-stopAudio.addEventListener('click', () => { players.forEach(audio => { audio.pause(); audio.currentTime = 0; }); updateStopButton(); });
+function updateStopButton() { stopAudio.hidden = !pendingLoad && !players.some(audio => !audio.paused && !audio.ended); }
+stopAudio.addEventListener('click', () => { activePlayer = null; cancelLoad(); players.forEach(audio => { audio.pause(); audio.currentTime = 0; }); updateStopButton(); });
 const tracklist = document.getElementById('tracklist');
 const tracks = Array.isArray(window.BAND_TRACKS) ? window.BAND_TRACKS : [];
 
@@ -130,22 +172,36 @@ function renderTrack(track) {
         passwordInput.focus();
         return;
       }
+      loadTrack.get(article)();
+    });
+    loadTrack.set(article, async previous => {
+      if (!demoKey || control.disabled) return;
+      cancelLoad();
+      const request = new AbortController();
+      pendingLoad = request;
+      const oldStatus = status.textContent;
       control.disabled = true;
       status.textContent = 'Loading…';
+      updateStopButton();
       try {
-        const response = await fetch(track.encrypted);
+        const response = await fetch(track.encrypted, {signal: request.signal});
         if (!response.ok) throw Error('Download failed');
         const bytes = new Uint8Array(await response.arrayBuffer());
         const plain = await crypto.subtle.decrypt({name:'AES-GCM', iv:bytes.subarray(0,12)}, demoKey, bytes.subarray(12));
+        if (request.signal.aborted) return;
         const url = URL.createObjectURL(new Blob([plain], {type:'audio/mpeg'}));
         const playable = renderTrack({...track, encrypted:null, src:url, duration:0});
         article.replaceWith(playable);
         const audio = playable.querySelector('audio');
-        audio.focus();
-        audio.play().catch(() => {});
+        if (!previous) audio.focus();
+        startTrack(audio, previous);
       } catch {
         status.textContent = 'Could not load track. Try again.';
+      } finally {
+        if (request.signal.aborted) status.textContent = oldStatus;
         control.disabled = false;
+        if (pendingLoad === request) pendingLoad = null;
+        updateStopButton();
       }
     });
   }
@@ -157,18 +213,22 @@ function renderTrack(track) {
     audio.src = track.src;
     audio.setAttribute('aria-label', 'Play ' + track.title);
     players.push(audio);
-    audio.addEventListener('loadedmetadata', () => { if (Number.isFinite(audio.duration)) status.textContent = formatDuration(audio.duration); });
+    const currentStatus = () => audio.closest('.track').querySelector('.track-status');
+    function showDuration() {
+      if (Number.isFinite(audio.duration)) currentStatus().textContent = formatDuration(audio.duration);
+    }
+    audio.addEventListener('loadedmetadata', showDuration);
     audio.addEventListener('pause', updateStopButton);
-    audio.addEventListener('ended', () => {
-      const next = article.nextElementSibling?.querySelector('audio');
-      if (next?.src) { next.currentTime = 0; next.play().catch(() => { updateStopButton(); }); }
-      updateStopButton();
-    });
+    audio.addEventListener('ended', () => advance(audio));
     audio.addEventListener('play', () => {
-      document.querySelectorAll('audio').forEach(other => { if (other !== audio) other.pause(); });
+      if (audio.paused) return;
+      cancelLoad();
+      activePlayer = audio;
+      players.forEach(other => { if (other !== audio) other.pause(); });
+      showDuration();
       updateStopButton();
     });
-    audio.addEventListener('error', () => { status.textContent = 'Audio unavailable'; });
+    audio.addEventListener('error', () => { currentStatus().textContent = 'Audio unavailable'; });
     const audioRow = document.createElement('div');
     audioRow.className = 'track-audio-row';
     audioRow.append(audio);
