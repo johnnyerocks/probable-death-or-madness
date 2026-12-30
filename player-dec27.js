@@ -131,7 +131,7 @@ function renderTrack(track) {
   article.append(copy, status);
 
   if (track.encrypted) {
-    const seconds = { 'Demo 4':254, 'Demo 5':237, 'Demo 6':233, 'Demo 7':266, 'Demo 8':241, 'Demo 9':125, 'Demo 10':73.56 };
+    const seconds = { 'Demo 6':237, 'Demo 7':266, 'Demo 8':241, 'Demo 9':125, 'Demo 10':73.56 };
     status.textContent = formatDuration(seconds[track.title]);
     const control = document.createElement('button');
     control.type = 'button';
